@@ -1,5 +1,13 @@
 # Pinoy Henyo
 
+A real-time, two-player web-based version of the popular Filipino guessing game, Pinoy Henyo. Built to let friends play together remotely, each player takes turns guessing a hidden word based on clues given by their partner. The game features real-time interactions, allowing players to enjoy the classic party game even when they're not in the same place.
+
+### Tech Stack
+
+- **Frontend:** Svelte
+- **Backend:** Go (Golang)
+- **Communication:** WebSockets
+
 ### For testing purposes
 > **_NOTE:_** make a new branch for testing
 ## Requirements
