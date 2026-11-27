@@ -66,5 +66,5 @@ bun run dev
 ### Future Improvements
 
 - Improve connection handling and reconnection support.
-- Add additional game modes and customization options.
+- Add additional custom mode so players can choose their own words to guess.
 - Improve overall gameplay experience and interface.
