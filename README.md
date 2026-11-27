@@ -2,10 +2,17 @@
 
 A real-time, two-player web-based version of the popular Filipino guessing game, Pinoy Henyo. Built to let friends play together remotely, each player takes turns guessing a hidden word based on clues given by their partner. The game features real-time interactions, allowing players to enjoy the classic party game even when they're not in the same place.
 
-### Tech Stack
+## Features
 
-- **Frontend:** Svelte
-- **Backend:** Go (Golang)
+- **Multiplayer Rooms** – Supports two players per room.
+- **Shareable Room Links** – Allows players to invite others through a room URL.
+- **Player Roles** – Supports role selection for the guessing game.
+- **Real-Time Communication** – Uses WebSockets to synchronize game interactions between players.
+
+## Tech Stack
+
+- **Frontend:** Svelte, TypeScript
+- **Backend:** Go
 - **Communication:** WebSockets
 
 ### For testing purposes
@@ -33,6 +40,13 @@ Check to see if Go is installed
 `go version`
 
 ## Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/emmanrn/penoy.git
+cd penoy
+```
 ### Backend
 ```bash
 cd backend
@@ -48,3 +62,9 @@ bun install
 bun run dev
 # runs on localhost:5173, open in browser
 ```
+
+### Future Improvements
+
+- Improve connection handling and reconnection support.
+- Add additional game modes and customization options.
+- Improve overall gameplay experience and interface.
