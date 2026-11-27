@@ -9,13 +9,11 @@
 		timeUp: boolean;
 		wordChoices: string[];
 		remainingSeconds: number;
-		customwordInput: string;
-		guessInput: string;
 		guessCorrect: boolean;
-		handleSubmitWord: () => void;
+		handleSubmitWord?: (word: string) => void;
 		handleLeaveRoom: () => void;
 		handleChooseWord: (word: string) => void;
-		handleGuess: () => void;
+		handleGuess: (guess: string) => void;
 	}
 
 	let {
@@ -26,14 +24,25 @@
 		timeUp,
 		wordChoices,
 		remainingSeconds,
-		customwordInput = $bindable(),
-		guessInput = $bindable(),
 		guessCorrect,
 		handleSubmitWord,
 		handleLeaveRoom,
 		handleChooseWord,
 		handleGuess
 	}: PlayingProps = $props();
+
+	let customwordInput: string = $state('');
+	let guessInput: string = $state('');
+
+	function submitCustomWord(): void {
+		handleSubmitWord?.(customwordInput);
+		customwordInput = '';
+	}
+
+	function submitGuess(): void {
+		handleGuess(guessInput);
+		guessInput = '';
+	}
 </script>
 
 <div class="my-auto flex h-full w-full flex-col items-center justify-center">
@@ -75,11 +84,11 @@
 			{#if role === 'clue-giver' && mode === 'custom'}
 				<input
 					class="input"
-					onkeydown={(e) => handleKeyDown(e, handleSubmitWord)}
+					onkeydown={(e) => handleKeyDown(e, submitCustomWord)}
 					bind:value={customwordInput}
 					placeholder="Type a custom word"
 				/>
-				<button class="btn preset-filled-brand" onclick={handleSubmitWord}>Submit</button>
+				<button class="btn preset-filled-brand" onclick={submitCustomWord}>Submit</button>
 			{:else if round_started}
 				<!-- Timer here -->
 				{#if timeUp}
@@ -104,10 +113,10 @@
 							<input
 								class="input"
 								bind:value={guessInput}
-								onkeydown={(e) => handleKeyDown(e, handleGuess)}
+								onkeydown={(e) => handleKeyDown(e, submitGuess)}
 								placeholder="Type your guess"
 							/>
-							<button class="btn preset-filled-brand" onclick={handleGuess}>Guess</button>
+							<button class="btn preset-filled-brand" onclick={submitGuess}>Guess</button>
 						</div>
 					</div>
 				{/if}

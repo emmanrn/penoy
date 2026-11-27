@@ -4,17 +4,16 @@
 
 	interface LandingProps {
 		handleCreateRoom: (mode: Mode) => void;
-		handleJoinRoom: () => void;
-		roomCodeInput: string;
+		handleJoinRoom: (code: string) => void;
 		roomNotFound: boolean;
 	}
 	let {
-		roomCodeInput = $bindable(),
 		roomNotFound = $bindable(),
 		handleCreateRoom,
 		handleJoinRoom
 	}: LandingProps = $props();
 
+	let roomCodeInput: string = $state('');
 	let showInput: boolean = $state(false);
 
 	function resetInput(): void {
@@ -47,7 +46,7 @@
 				<input
 					class="input"
 					bind:value={roomCodeInput}
-					onkeydown={(e) => handleKeyDown(e, handleJoinRoom)}
+					onkeydown={(e) => handleKeyDown(e, () => handleJoinRoom(roomCodeInput))}
 					type="text"
 					placeholder="Enter room code to join"
 				/>
@@ -56,7 +55,7 @@
 				<p>Room not found</p>
 			{/if}
 			<div class="mx-auto flex items-center justify-center space-x-4">
-				<button type="button" class="btn preset-filled-success-500" onclick={handleJoinRoom}
+				<button type="button" class="btn preset-filled-success-500" onclick={() => handleJoinRoom(roomCodeInput)}
 					>Join Room</button
 				>
 				<button type="button" class="btn preset-filled-error-500" onclick={resetInput}
