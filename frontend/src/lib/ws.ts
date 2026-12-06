@@ -32,30 +32,23 @@ export function connect(onMessage: (msg: IncomingWSMessage) => void, onOpen?: ()
 	socket = new WebSocket(getWsUrl());
 
 	socket.onopen = () => {
-		console.log('WS connected');
 		if (onOpen) onOpen();
 	};
 
 	// whenever the server sends a message
 	socket.onmessage = (event: MessageEvent) => {
 		const msg: IncomingWSMessage = JSON.parse(event.data);
-		console.log('WS received:', msg);
 		if (messageHandler) messageHandler(msg);
 	};
 
-	socket.onclose = () => {
-		console.log('WS closed');
-	};
-
-	socket.onerror = (err: Event) => {
-		console.log('WS error:', err);
-	};
+	
 }
 
 function send(msg: Record<string, unknown>): void {
 	if (socket && socket.readyState === WebSocket.OPEN) {
 		socket.send(JSON.stringify(msg));
 	} else {
+		// handle to something else
 		console.warn('WS not open, cannot send:', msg);
 	}
 }
