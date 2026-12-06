@@ -6,7 +6,7 @@ export type IncomingWSMessage = {
 	word: string | null;
 	outcome: string | null;
 	confirmedRoles: string[];
-	roundEndsAt?: number;
+	roundMs?: number;
 	roomCode: string | null;
 };
 

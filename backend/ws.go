@@ -89,12 +89,12 @@ func handleWs(w http.ResponseWriter, r *http.Request) {
 				room.Current = msg.Word
 				room.mu.Unlock()
 
-				endsAt := startRoundTimer(room)
+				roundMs := startRoundTimer(room)
 
 				ws.WriteJSON(OutgoingMessage{Type: "word_locked", Word: msg.Word})
 				for _, p := range room.Players {
 					if p.Role == "guesser" {
-						p.Conn.WriteJSON(OutgoingMessage{Type: "round_start", Role: p.Role, RoundEndsAt: endsAt})
+						p.Conn.WriteJSON(OutgoingMessage{Type: "round_start", Role: p.Role, RoundMs: roundMs})
 					}
 				}
 			}
@@ -182,13 +182,13 @@ func handleWs(w http.ResponseWriter, r *http.Request) {
 				room.WordIdx += 3
 				room.mu.Unlock()
 
-				endsAt := startRoundTimer(room)
+				roundMs := startRoundTimer(room)
 
 				for _, p := range room.Players {
 					if p.Role == "clue-giver" {
-						p.Conn.WriteJSON(OutgoingMessage{Type: "round_start", Role: p.Role, Word: msg.Word, RoundEndsAt: endsAt})
+						p.Conn.WriteJSON(OutgoingMessage{Type: "round_start", Role: p.Role, Word: msg.Word, RoundMs: roundMs})
 					} else {
-						p.Conn.WriteJSON(OutgoingMessage{Type: "round_start", Role: p.Role, RoundEndsAt: endsAt})
+						p.Conn.WriteJSON(OutgoingMessage{Type: "round_start", Role: p.Role, RoundMs: roundMs})
 					}
 				}
 			}
@@ -272,7 +272,6 @@ func startRoundTimer(room *Room) int64 {
 	gen := room.TimerGen
 	room.mu.Unlock()
 
-	endsAt := time.Now().Add(roundDuration)
 
 	time.AfterFunc(roundDuration, func() {
 		room.mu.Lock()
@@ -291,7 +290,7 @@ func startRoundTimer(room *Room) int64 {
 
 	// we return milliseconds here for compatibility with the frontend
 	// because JS native time unit is like in milliseconds??? so we just match that as well
-	return endsAt.UnixMilli()
+	return roundDuration.Milliseconds()
 }
 
 func nextWord(room *Room) {

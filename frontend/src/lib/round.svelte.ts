@@ -20,11 +20,11 @@ export class RoundState {
         this.remainingSeconds = 0;
     }
 
-    start(word: string | null, endsAtMs?: number): void {
+    start(word: string | null, durationMs?: number): void {
         this.reset();
         this.word = word;
         this.started = true;
-        if (endsAtMs) this.beginCountdown(endsAtMs);
+        if (durationMs) this.beginCountdown(durationMs);
     }
 
     offerChoices(words: string[]): void {

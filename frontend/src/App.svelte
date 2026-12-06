@@ -50,7 +50,7 @@
 		round_start(msg: IncomingWSMessage) {
 			gameState = 'playing';
 			session.role = msg.role ?? session.role;
-			round.start(msg.word ?? null, msg.roundEndsAt);
+			round.start(msg.word ?? null, msg.roundMs);
 		},
 		awaiting_word() {
 			gameState = 'playing';
