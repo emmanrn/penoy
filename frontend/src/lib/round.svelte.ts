@@ -24,7 +24,7 @@ export class RoundState {
         this.reset();
         this.word = word;
         this.started = true;
-        if (durationMs) this.beginCountdown(durationMs);
+        if (durationMs) this.beginCountdown(Date.now() + durationMs);
     }
 
     offerChoices(words: string[]): void {
